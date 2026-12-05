@@ -10,6 +10,7 @@
 </head>
 <body>
     <div class="page">
+        <!-- Cabeçalho com a identidade do projeto e o andamento do quiz. -->
         <header class="topbar">
             <div class="brand" aria-label="Project Wheat — Quiz de Conhecimentos">
                 <svg class="brand-mark" viewBox="0 0 48 52" role="img" aria-label="Espiga de trigo">
@@ -37,6 +38,7 @@
             <div class="progress-count" id="progress-count" aria-live="polite">— / —</div>
         </header>
 
+        <!-- Cada seção representa uma tela; apenas uma fica visível por vez. -->
         <main class="quiz-layout">
             <section class="quiz-card" id="quiz-card" aria-labelledby="question-title">
                 <div class="card-topline">
@@ -63,6 +65,7 @@
                 <fieldset class="answers" id="answer-list" aria-labelledby="question-title"></fieldset>
 
                 <p class="hint-panel" id="hint-panel" hidden></p>
+                <!-- No estudo, a correção vem após cada resposta; na avaliação, ao final. -->
                 <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
 
                 <div class="card-actions">
@@ -158,6 +161,7 @@
         <p class="notice" id="data-notice" role="status" hidden></p>
     </div>
 
+    <!-- O adiamento permite que o HTML esteja disponível antes da inicialização do quiz. -->
     <script src="javaScript/javascript.js" defer></script>
 
 </body>

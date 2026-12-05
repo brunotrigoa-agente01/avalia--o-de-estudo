@@ -1,5 +1,5 @@
-
-    const categoryNames = {
+﻿
+    const nomesCategorias = {
         fundamentos: "Fundamentos",
         logica: "Lógica",
         javascript_navegador: "JavaScript",
@@ -11,39 +11,40 @@
         questoes_complementares: "Questões complementares",
         revisao: "Revisão"
     };
-    const difficultyNames = {
+    const nomesDificuldade = {
         basico: "Básico",
         intermediario: "Intermediário",
         avancado: "Avançado"
     };
-    const questionTitle = document.getElementById("question-title");
-    const answerList = document.getElementById("answer-list");
-    const confirmButton = document.getElementById("confirm-button");
-    const hintButton = document.getElementById("hint-button");
-    const hintPanel = document.getElementById("hint-panel");
+    const tituloQuestao = document.getElementById("question-title");
+    const listaAlternativas = document.getElementById("answer-list");
+    const botaoConfirmar = document.getElementById("confirm-button");
+    const botaoDica = document.getElementById("hint-button");
+    const painelDica = document.getElementById("hint-panel");
     const feedback = document.getElementById("feedback");
-    const modeSelect = document.getElementById("quiz-mode");
-    const dataNotice = document.getElementById("data-notice");
-    const quizCard = document.getElementById("quiz-card");
-    const resultsCard = document.getElementById("results-card");
-    const questionBrowser = document.getElementById("question-browser");
-    const questionList = document.getElementById("question-list");
-    const practiceCard = document.getElementById("practice-card");
-    const practiceAnswer = document.getElementById("practice-answer");
+    const seletorModo = document.getElementById("quiz-mode");
+    const avisoDados = document.getElementById("data-notice");
+    const cartaoQuiz = document.getElementById("quiz-card");
+    const cartaoResultados = document.getElementById("results-card");
+    const consultaQuestoes = document.getElementById("question-browser");
+    const listaQuestoes = document.getElementById("question-list");
+    const cartaoPratica = document.getElementById("practice-card");
+    const respostaPratica = document.getElementById("practice-answer");
 
-    let questions = [];
-    let allQuestions = [];
-    let practiceExercises = [];
-    let questionIndex = 0;
-    let practiceIndex = 0;
-    let selectedAnswer = null;
-    let currentMode = modeSelect.value;
+    let questoes = [];
+    let todasQuestoes = [];
+    let exerciciosPraticos = [];
+    let indiceQuestao = 0;
+    let indiceExercicio = 0;
+    let respostaSelecionada = null;
+    let modoAtual = seletorModo.value;
     let answers = [];
-    let previousView = "quiz";
-    let browserAnswersVisible = true;
-    const practiceDrafts = new Map();
+    let telaAnterior = "quiz";
+    let respostasConsultaVisiveis = true;
+    const rascunhosPratica = new Map();
 
-    function appendInlineCode(element, text) {
+    // Separa trechos entre crases e os cria como texto, sem interpretar o conteúdo como HTML.
+    function adicionarCodigoEmLinha(element, text) {
         const parts = String(text).split(/(`[^`]+`)/g);
         parts.forEach((part) => {
             if (part.startsWith("`") && part.endsWith("`")) {
@@ -56,16 +57,16 @@
         });
     }
 
-    function updateProgress() {
-        const total = questions.length;
-        const current = total ? questionIndex + 1 : 0;
+    function atualizarProgresso() {
+        const total = questoes.length;
+        const current = total ? indiceQuestao + 1 : 0;
         const percent = total ? Math.round((current / total) * 100) : 0;
         document.getElementById("progress-count").textContent = `${current} / ${total}`;
         document.getElementById("progress-fill").style.width = `${percent}%`;
         document.getElementById("progress-track").setAttribute("aria-valuenow", String(percent));
     }
 
-    function setConfirmButton(label, iconText) {
+    function configurarBotaoConfirmar(label, iconText) {
         const icon = document.createElement("span");
         icon.className = "button-icon";
         icon.setAttribute("aria-hidden", "true");
@@ -73,10 +74,10 @@
 
         const text = document.createElement("span");
         text.textContent = label;
-        confirmButton.replaceChildren(icon, text);
+        botaoConfirmar.replaceChildren(icon, text);
     }
 
-    function createOption(option) {
+    function criarAlternativa(option) {
         const label = document.createElement("label");
         label.className = "answer-option";
 
@@ -85,8 +86,8 @@
         input.name = "answer";
         input.value = option.id;
         input.addEventListener("change", () => {
-            selectedAnswer = option.id;
-            confirmButton.disabled = false;
+            respostaSelecionada = option.id;
+            botaoConfirmar.disabled = false;
         });
 
         const content = document.createElement("span");
@@ -102,47 +103,47 @@
 
         const text = document.createElement("span");
         text.className = "answer-text";
-        appendInlineCode(text, option.texto);
+        adicionarCodigoEmLinha(text, option.texto);
 
         content.append(radio, letter, text);
         label.append(input, content);
         return label;
     }
 
-    function renderQuestion() {
-        const question = questions[questionIndex];
+    function exibirQuestao() {
+        const question = questoes[indiceQuestao];
         if (!question) {
             return;
         }
 
-        selectedAnswer = null;
-        confirmButton.disabled = true;
-        confirmButton.dataset.phase = "answer";
-        setConfirmButton("Confirmar resposta", "✓");
-        hintPanel.hidden = true;
+        respostaSelecionada = null;
+        botaoConfirmar.disabled = true;
+        botaoConfirmar.dataset.phase = "answer";
+        configurarBotaoConfirmar("Confirmar resposta", "✓");
+        painelDica.hidden = true;
         feedback.hidden = true;
         feedback.className = "feedback";
-        hintButton.hidden = currentMode !== "study";
+        botaoDica.hidden = modoAtual !== "study";
         document.getElementById("category-label").textContent =
-            categoryNames[question.area] || question.area;
+            nomesCategorias[question.area] || question.area;
         document.getElementById("difficulty-label").textContent =
-            difficultyNames[question.dificuldade] || question.dificuldade;
-        questionTitle.replaceChildren();
-        appendInlineCode(questionTitle, question.enunciado);
+            nomesDificuldade[question.dificuldade] || question.dificuldade;
+        tituloQuestao.replaceChildren();
+        adicionarCodigoEmLinha(tituloQuestao, question.enunciado);
 
-        answerList.replaceChildren();
-        question.alternativas.forEach((option) => answerList.append(createOption(option)));
-        updateProgress();
+        listaAlternativas.replaceChildren();
+        question.alternativas.forEach((option) => listaAlternativas.append(criarAlternativa(option)));
+        atualizarProgresso();
     }
 
-    function showHint() {
-        const question = questions[questionIndex];
-        hintPanel.textContent =
+    function exibirDica() {
+        const question = questoes[indiceQuestao];
+        painelDica.textContent =
             `Dica: releia o conceito “${question.habilidade_avaliada}” no material e relacione-o com o que cada alternativa afirma.`;
-        hintPanel.hidden = false;
+        painelDica.hidden = false;
     }
 
-    function showFeedback(question, answer) {
+    function exibirRetorno(question, answer) {
         const isCorrect = answer === question.resposta_correta;
         feedback.className = `feedback ${isCorrect ? "is-correct" : "is-incorrect"}`;
         feedback.replaceChildren();
@@ -156,17 +157,17 @@
         feedback.hidden = false;
     }
 
-    function goToNextQuestion() {
-        questionIndex += 1;
-        if (questionIndex >= questions.length) {
-            showResults();
+    function irParaProximaQuestao() {
+        indiceQuestao += 1;
+        if (indiceQuestao >= questoes.length) {
+            exibirResultados();
             return;
         }
-        renderQuestion();
-        questionTitle.focus();
+        exibirQuestao();
+        tituloQuestao.focus();
     }
 
-    function makeElement(tag, className, text) {
+    function criarElemento(tag, className, text) {
         const element = document.createElement(tag);
         if (className) {
             element.className = className;
@@ -177,49 +178,49 @@
         return element;
     }
 
-    function renderQuestionBrowser() {
-        questionList.replaceChildren();
+    function exibirConsultaQuestoes() {
+        listaQuestoes.replaceChildren();
         document.getElementById("question-browser-count").textContent =
-            `${allQuestions.length} perguntas disponíveis para consulta · ${questions.length} questões objetivas no quiz`;
+            `${todasQuestoes.length} perguntas disponíveis para consulta · ${questoes.length} questões objetivas no quiz`;
 
-        allQuestions.forEach((question) => {
+        todasQuestoes.forEach((question) => {
             const details = document.createElement("details");
             details.className = "question-entry";
             details.open = true;
 
             const summary = document.createElement("summary");
             summary.append(
-                makeElement("span", "question-entry-id", question.id),
-                makeElement("span", "question-entry-title", question.enunciado)
+                criarElemento("span", "question-entry-id", question.id),
+                criarElemento("span", "question-entry-title", question.enunciado)
             );
             details.append(summary);
 
-            const content = makeElement("div", "question-entry-content");
+            const content = criarElemento("div", "question-entry-content");
             const detailLevel = question.tipo === "resposta_aberta"
                 ? "Resposta aberta"
-                : difficultyNames[question.dificuldade] || question.dificuldade;
+                : nomesDificuldade[question.dificuldade] || question.dificuldade;
             content.append(
-                makeElement(
+                criarElemento(
                     "p",
                     "question-entry-meta",
-                    `${categoryNames[question.area] || question.area} · ${detailLevel}`
+                    `${nomesCategorias[question.area] || question.area} · ${detailLevel}`
                 )
             );
 
             if (question.codigo) {
-                const code = makeElement("pre", "question-entry-code");
+                const code = criarElemento("pre", "question-entry-code");
                 code.textContent = question.codigo;
                 content.append(code);
             }
 
             if (Array.isArray(question.alternativas)) {
-                const options = makeElement("ul", "question-entry-options");
+                const options = criarElemento("ul", "question-entry-options");
                 question.alternativas.forEach((option) => {
                     const isCorrect = option.id === question.resposta_correta;
-                    const item = makeElement("li", "", `${option.id}. ${option.texto}`);
+                    const item = criarElemento("li", "", `${option.id}. ${option.texto}`);
                     item.dataset.isCorrect = String(isCorrect);
                     if (option.id === question.resposta_correta) {
-                        const correctLabel = makeElement(
+                        const correctLabel = criarElemento(
                             "strong",
                             "question-correct-label",
                             " — Resposta correta"
@@ -234,7 +235,7 @@
             const expectedAnswer = question.resposta_correta || question.resposta_esperada;
             if (expectedAnswer) {
                 content.append(
-                    makeElement(
+                    criarElemento(
                         "p",
                         "question-entry-answer question-answer",
                         `${question.alternativas ? "Resposta correta" : "Resposta sugerida"}: ${expectedAnswer}`
@@ -243,104 +244,106 @@
             }
             if (question.explicacao) {
                 content.append(
-                    makeElement("p", "question-entry-explanation question-answer", question.explicacao)
+                    criarElemento("p", "question-entry-explanation question-answer", question.explicacao)
                 );
             }
 
             details.append(content);
-            questionList.append(details);
+            listaQuestoes.append(details);
         });
-        updateBrowserAnswerVisibility();
+        atualizarVisibilidadeRespostas();
     }
 
-    function updateBrowserAnswerVisibility() {
-        questionList.querySelectorAll(".question-answer").forEach((answer) => {
-            answer.hidden = !browserAnswersVisible;
+    function atualizarVisibilidadeRespostas() {
+        listaQuestoes.querySelectorAll(".question-answer").forEach((answer) => {
+            answer.hidden = !respostasConsultaVisiveis;
         });
-        questionList.querySelectorAll(".question-entry-options li").forEach((option) => {
-            option.classList.toggle("is-correct", browserAnswersVisible && option.dataset.isCorrect === "true");
+        listaQuestoes.querySelectorAll(".question-entry-options li").forEach((option) => {
+            option.classList.toggle("is-correct", respostasConsultaVisiveis && option.dataset.isCorrect === "true");
         });
-        questionList.querySelectorAll(".question-correct-label").forEach((label) => {
-            label.hidden = !browserAnswersVisible;
+        listaQuestoes.querySelectorAll(".question-correct-label").forEach((label) => {
+            label.hidden = !respostasConsultaVisiveis;
         });
         document.getElementById("toggle-browser-answers-button").textContent =
-            browserAnswersVisible ? "Ocultar respostas" : "Mostrar respostas";
+            respostasConsultaVisiveis ? "Ocultar respostas" : "Mostrar respostas";
     }
 
-    function openQuestionBrowser() {
-        previousView = resultsCard.hidden ? "quiz" : "results";
-        quizCard.hidden = true;
-        resultsCard.hidden = true;
-        questionBrowser.hidden = false;
-        renderQuestionBrowser();
+    function abrirConsultaQuestoes() {
+        telaAnterior = cartaoResultados.hidden ? "quiz" : "results";
+        cartaoQuiz.hidden = true;
+        cartaoResultados.hidden = true;
+        consultaQuestoes.hidden = false;
+        exibirConsultaQuestoes();
         document.getElementById("question-browser-title").focus();
     }
 
-    function closeQuestionBrowser() {
-        questionBrowser.hidden = true;
-        const returnToResults = previousView === "results";
-        quizCard.hidden = returnToResults;
-        resultsCard.hidden = !returnToResults;
+    function fecharConsultaQuestoes() {
+        consultaQuestoes.hidden = true;
+        const returnToResults = telaAnterior === "results";
+        cartaoQuiz.hidden = returnToResults;
+        cartaoResultados.hidden = !returnToResults;
         document.getElementById(returnToResults ? "results-title" : "question-title").focus();
     }
 
-    function renderPracticeExercise() {
-        const exercise = practiceExercises[practiceIndex];
+    function exibirExercicioPratico() {
+        const exercise = exerciciosPraticos[indiceExercicio];
         if (!exercise) {
             return;
         }
 
-        const current = practiceIndex + 1;
-        const percentage = Math.round((current / practiceExercises.length) * 100);
+        const current = indiceExercicio + 1;
+        const percentage = Math.round((current / exerciciosPraticos.length) * 100);
         document.getElementById("progress-count").textContent =
-            `${current} / ${practiceExercises.length}`;
+            `${current} / ${exerciciosPraticos.length}`;
         document.getElementById("progress-fill").style.width = `${percentage}%`;
         document.getElementById("progress-track").setAttribute("aria-valuenow", String(percentage));
         document.getElementById("practice-count").textContent =
-            `${current} / ${practiceExercises.length}`;
+            `${current} / ${exerciciosPraticos.length}`;
         document.getElementById("practice-area").textContent =
-            categoryNames[exercise.area] || exercise.area;
+            nomesCategorias[exercise.area] || exercise.area;
         document.getElementById("practice-kind").textContent =
             exercise.tipo === "corrigir" ? "Corrigir código" : "Completar código";
         document.getElementById("practice-prompt").textContent = exercise.enunciado;
         document.getElementById("practice-code").textContent = exercise.codigo;
         document.getElementById("practice-solution-code").textContent = exercise.solucao;
         document.getElementById("practice-explanation").textContent = exercise.explicacao;
-        practiceAnswer.value = practiceDrafts.get(exercise.id) || "";
+        respostaPratica.value = rascunhosPratica.get(exercise.id) || "";
         document.getElementById("practice-solution").hidden = true;
         document.getElementById("show-practice-solution-button").textContent = "Ver solução";
-        document.getElementById("previous-practice-button").disabled = practiceIndex === 0;
+        document.getElementById("previous-practice-button").disabled = indiceExercicio === 0;
         document.getElementById("next-practice-button").disabled =
-            practiceIndex === practiceExercises.length - 1;
+            indiceExercicio === exerciciosPraticos.length - 1;
     }
 
-    function openPractice() {
-        previousView = resultsCard.hidden ? "quiz" : "results";
-        quizCard.hidden = true;
-        resultsCard.hidden = true;
-        questionBrowser.hidden = true;
-        practiceCard.hidden = false;
-        renderPracticeExercise();
+    function abrirPratica() {
+        telaAnterior = cartaoResultados.hidden ? "quiz" : "results";
+        cartaoQuiz.hidden = true;
+        cartaoResultados.hidden = true;
+        consultaQuestoes.hidden = true;
+        cartaoPratica.hidden = false;
+        exibirExercicioPratico();
         document.getElementById("practice-title").focus();
     }
 
-    function closePractice() {
-        practiceCard.hidden = true;
-        const returnToResults = previousView === "results";
-        quizCard.hidden = returnToResults;
-        resultsCard.hidden = !returnToResults;
+    function fecharPratica() {
+        cartaoPratica.hidden = true;
+        const returnToResults = telaAnterior === "results";
+        cartaoQuiz.hidden = returnToResults;
+        cartaoResultados.hidden = !returnToResults;
         if (returnToResults) {
             document.getElementById("progress-count").textContent =
-                `${questions.length} / ${questions.length}`;
+                `${questoes.length} / ${questoes.length}`;
             document.getElementById("progress-fill").style.width = "100%";
             document.getElementById("progress-track").setAttribute("aria-valuenow", "100");
         } else {
-            updateProgress();
+            atualizarProgresso();
         }
         document.getElementById(returnToResults ? "results-title" : "question-title").focus();
     }
 
-    function saveResult(summary) {
+    // Mantém apenas os 20 resultados mais recentes no armazenamento local do navegador.
+    // A chave atual é preservada para manter compatibilidade com dados já gravados.
+    function salvarResultado(summary) {
         try {
             const raw = localStorage.getItem("project-wheat-results") || "[]";
             const history = JSON.parse(raw);
@@ -351,16 +354,16 @@
             localStorage.setItem("project-wheat-results", JSON.stringify(history.slice(-20)));
         } catch (error) {
             console.error("Não foi possível salvar o resultado localmente:", error);
-            dataNotice.textContent =
+            avisoDados.textContent =
                 "O resultado foi calculado, mas não foi possível salvá-lo neste navegador.";
-            dataNotice.hidden = false;
+            avisoDados.hidden = false;
         }
     }
 
-    function showResults() {
-        quizCard.hidden = true;
-        resultsCard.hidden = false;
-        document.getElementById("progress-count").textContent = `${questions.length} / ${questions.length}`;
+    function exibirResultados() {
+        cartaoQuiz.hidden = true;
+        cartaoResultados.hidden = false;
+        document.getElementById("progress-count").textContent = `${questoes.length} / ${questoes.length}`;
         document.getElementById("progress-fill").style.width = "100%";
         document.getElementById("progress-track").setAttribute("aria-valuenow", "100");
 
@@ -370,7 +373,7 @@
         const total = answers.length;
         const percentage = total ? Math.round((correctCount / total) * 100) : 0;
         document.getElementById("results-intro").textContent =
-            currentMode === "study"
+            modoAtual === "study"
                 ? "Fim da sessão de estudo. Revise as explicações e retome os assuntos que quiser praticar."
                 : "Confira seu resultado e revise as explicações depois de concluir todas as questões.";
         document.getElementById("score-value").textContent = `${percentage}%`;
@@ -381,7 +384,7 @@
         categoryResults.replaceChildren();
         const areas = new Map();
         answers.forEach(({ question, selected }) => {
-            const category = categoryNames[question.area] || question.area;
+            const category = nomesCategorias[question.area] || question.area;
             const area = areas.get(category) || { total: 0, correct: 0 };
             area.total += 1;
             if (selected === question.resposta_correta) {
@@ -390,10 +393,10 @@
             areas.set(category, area);
         });
         areas.forEach((area, category) => {
-            const item = makeElement("div", "category-result");
+            const item = criarElemento("div", "category-result");
             item.append(
-                makeElement("strong", "", category),
-                makeElement("span", "", `${area.correct}/${area.total} acertos`)
+                criarElemento("strong", "", category),
+                criarElemento("span", "", `${area.correct}/${area.total} acertos`)
             );
             categoryResults.append(item);
         });
@@ -403,24 +406,24 @@
         answers.forEach(({ question, selected }) => {
             const correct = selected === question.resposta_correta;
             const details = document.createElement("details");
-            const summary = makeElement(
+            const summary = criarElemento(
                 "summary",
                 "",
                 `${correct ? "Correta" : "Revisar"} · ${question.habilidade_avaliada}`
             );
-            const answer = makeElement(
+            const answer = criarElemento(
                 "p",
                 "",
                 `Sua resposta: ${selected}. Resposta correta: ${question.resposta_correta}.`
             );
-            const explanation = makeElement("p", "", question.explicacao);
+            const explanation = criarElemento("p", "", question.explicacao);
             details.append(summary, answer, explanation);
             review.append(details);
         });
 
-        saveResult({
+        salvarResultado({
             date: new Date().toISOString(),
-            mode: currentMode,
+            mode: modoAtual,
             total,
             correct: correctCount,
             answers: answers.map(({ question, selected }) => ({
@@ -433,50 +436,51 @@
         document.getElementById("results-title").focus();
     }
 
-    function submitAnswer() {
-        if (confirmButton.dataset.phase === "next") {
-            goToNextQuestion();
+    // O modo de estudo mostra o feedback imediatamente; a avaliação só corrige ao terminar.
+    function enviarResposta() {
+        if (botaoConfirmar.dataset.phase === "next") {
+            irParaProximaQuestao();
             return;
         }
-        if (selectedAnswer === null) {
+        if (respostaSelecionada === null) {
             return;
         }
 
-        const question = questions[questionIndex];
-        answers.push({ question, selected: selectedAnswer });
+        const question = questoes[indiceQuestao];
+        answers.push({ question, selected: respostaSelecionada });
 
-        if (currentMode === "study") {
-            answerList.querySelectorAll("input").forEach((input) => {
+        if (modoAtual === "study") {
+            listaAlternativas.querySelectorAll("input").forEach((input) => {
                 input.disabled = true;
                 input.closest(".answer-option").classList.add("is-disabled");
             });
-            showFeedback(question, selectedAnswer);
-            confirmButton.dataset.phase = "next";
-            setConfirmButton(
-                questionIndex === questions.length - 1 ? "Ver resultado" : "Próxima pergunta",
+            exibirRetorno(question, respostaSelecionada);
+            botaoConfirmar.dataset.phase = "next";
+            configurarBotaoConfirmar(
+                indiceQuestao === questoes.length - 1 ? "Ver resultado" : "Próxima pergunta",
                 "→"
             );
-        } else if (questionIndex === questions.length - 1) {
-            showResults();
+        } else if (indiceQuestao === questoes.length - 1) {
+            exibirResultados();
         } else {
-            questionIndex += 1;
-            renderQuestion();
-            questionTitle.focus();
+            indiceQuestao += 1;
+            exibirQuestao();
+            tituloQuestao.focus();
         }
     }
 
-    function resetQuiz() {
-        questionIndex = 0;
-        selectedAnswer = null;
+    function reiniciarQuiz() {
+        indiceQuestao = 0;
+        respostaSelecionada = null;
         answers = [];
-        currentMode = modeSelect.value;
-        dataNotice.hidden = true;
-        quizCard.hidden = false;
-        resultsCard.hidden = true;
-        renderQuestion();
+        modoAtual = seletorModo.value;
+        avisoDados.hidden = true;
+        cartaoQuiz.hidden = false;
+        cartaoResultados.hidden = true;
+        exibirQuestao();
     }
 
-    function parseComplementaryQuestions(markdown) {
+    function interpretarQuestoesComplementares(markdown) {
         const questionsFromMarkdown = markdown.split(/^### /m).flatMap((block) => {
             const [heading, ...bodyLines] = block.split(/\r?\n/);
             const match = heading.match(/^(C\d{3}) — (.+)$/);
@@ -507,7 +511,7 @@
         return questionsFromMarkdown;
     }
 
-    function parseReviewQuestions(markdown) {
+    function interpretarQuestoesRevisao(markdown) {
         const lines = markdown.split(/\r?\n/);
         const reviewStart = lines.findIndex((line) => line.trim() === "## 8. Revisão rápida");
         const answersStart = lines.findIndex(
@@ -539,7 +543,8 @@
         }));
     }
 
-    async function loadQuestions() {
+    // Reúne os materiais locais e seleciona questões objetivas com quatro alternativas para o quiz.
+    async function carregarQuestoes() {
         try {
             const [bankResponse, complementaryResponse, guideResponse, practiceResponse] = await Promise.all([
                 fetch("./material-de-estudos/BANCO_DE_QUESTOES.json"),
@@ -556,59 +561,59 @@
                 guideResponse.text(),
                 practiceResponse.json()
             ]);
-            const complementaryQuestions = parseComplementaryQuestions(complementaryMarkdown);
-            const reviewQuestions = parseReviewQuestions(guideMarkdown);
+            const complementaryQuestions = interpretarQuestoesComplementares(complementaryMarkdown);
+            const reviewQuestions = interpretarQuestoesRevisao(guideMarkdown);
             if (!Array.isArray(practiceBank.exercicios) || practiceBank.exercicios.length === 0) {
                 throw new Error("O banco não contém exercícios práticos.");
             }
-            practiceExercises = practiceBank.exercicios;
-            allQuestions = [...bank.questoes, ...complementaryQuestions, ...reviewQuestions];
-            questions = bank.questoes.filter((question) =>
+            exerciciosPraticos = practiceBank.exercicios;
+            todasQuestoes = [...bank.questoes, ...complementaryQuestions, ...reviewQuestions];
+            questoes = bank.questoes.filter((question) =>
                 question.tipo === "multipla_escolha" &&
                 Array.isArray(question.alternativas) &&
                 question.alternativas.length === 4
             );
-            if (questions.length === 0) {
+            if (questoes.length === 0) {
                 throw new Error("O banco não contém questões de múltipla escolha compatíveis.");
             }
-            dataNotice.hidden = true;
+            avisoDados.hidden = true;
         } catch (error) {
             console.error("Não foi possível carregar o banco de questões:", error);
-            questionTitle.textContent = "Não foi possível carregar as questões.";
-            answerList.replaceChildren();
-            confirmButton.disabled = true;
-            hintButton.hidden = true;
-            dataNotice.textContent =
+            tituloQuestao.textContent = "Não foi possível carregar as questões.";
+            listaAlternativas.replaceChildren();
+            botaoConfirmar.disabled = true;
+            botaoDica.hidden = true;
+            avisoDados.textContent =
                 "Abra esta página por um servidor local (por exemplo, Live Server no VS Code) para que ela possa carregar o arquivo JSON de questões.";
-            dataNotice.hidden = false;
+            avisoDados.hidden = false;
             return;
         }
 
-        renderQuestion();
+        exibirQuestao();
     }
 
-    confirmButton.addEventListener("click", submitAnswer);
-    hintButton.addEventListener("click", showHint);
-    document.getElementById("browse-questions-button").addEventListener("click", openQuestionBrowser);
-    document.getElementById("browse-results-button").addEventListener("click", openQuestionBrowser);
-    document.getElementById("back-to-quiz-button").addEventListener("click", closeQuestionBrowser);
+    botaoConfirmar.addEventListener("click", enviarResposta);
+    botaoDica.addEventListener("click", exibirDica);
+    document.getElementById("browse-questoes-button").addEventListener("click", abrirConsultaQuestoes);
+    document.getElementById("browse-results-button").addEventListener("click", abrirConsultaQuestoes);
+    document.getElementById("back-to-quiz-button").addEventListener("click", fecharConsultaQuestoes);
     document.getElementById("toggle-browser-answers-button").addEventListener("click", () => {
-        browserAnswersVisible = !browserAnswersVisible;
-        updateBrowserAnswerVisibility();
+        respostasConsultaVisiveis = !respostasConsultaVisiveis;
+        atualizarVisibilidadeRespostas();
     });
-    document.getElementById("practice-questions-button").addEventListener("click", openPractice);
-    document.getElementById("practice-results-button").addEventListener("click", openPractice);
-    document.getElementById("back-from-practice-button").addEventListener("click", closePractice);
+    document.getElementById("practice-questoes-button").addEventListener("click", abrirPratica);
+    document.getElementById("practice-results-button").addEventListener("click", abrirPratica);
+    document.getElementById("back-from-practice-button").addEventListener("click", fecharPratica);
     document.getElementById("previous-practice-button").addEventListener("click", () => {
-        if (practiceIndex > 0) {
-            practiceIndex -= 1;
-            renderPracticeExercise();
+        if (indiceExercicio > 0) {
+            indiceExercicio -= 1;
+            exibirExercicioPratico();
         }
     });
     document.getElementById("next-practice-button").addEventListener("click", () => {
-        if (practiceIndex < practiceExercises.length - 1) {
-            practiceIndex += 1;
-            renderPracticeExercise();
+        if (indiceExercicio < exerciciosPraticos.length - 1) {
+            indiceExercicio += 1;
+            exibirExercicioPratico();
         }
     });
     document.getElementById("show-practice-solution-button").addEventListener("click", () => {
@@ -617,18 +622,20 @@
         document.getElementById("show-practice-solution-button").textContent =
             solution.hidden ? "Ver solução" : "Ocultar solução";
     });
-    practiceAnswer.addEventListener("input", () => {
-        const exercise = practiceExercises[practiceIndex];
+    respostaPratica.addEventListener("input", () => {
+        const exercise = exerciciosPraticos[indiceExercicio];
         if (exercise) {
-            practiceDrafts.set(exercise.id, practiceAnswer.value);
+            rascunhosPratica.set(exercise.id, respostaPratica.value);
         }
     });
-    modeSelect.addEventListener("change", () => {
-        currentMode = modeSelect.value;
-        questionIndex = 0;
+    seletorModo.addEventListener("change", () => {
+        modoAtual = seletorModo.value;
+        indiceQuestao = 0;
         answers = [];
-        renderQuestion();
+        exibirQuestao();
     });
-    document.getElementById("restart-button").addEventListener("click", resetQuiz);
+    document.getElementById("restart-button").addEventListener("click", reiniciarQuiz);
 
-    loadQuestions();
+    carregarQuestoes();
+
+

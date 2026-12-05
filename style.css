@@ -1,3 +1,4 @@
+/* Paleta compartilhada pela interface escura, com destaque dourado e ciano. */
 :root {
     color-scheme: dark;
     font-family: Inter, "Segoe UI", Arial, sans-serif;
@@ -815,6 +816,7 @@ button:focus-visible,
     justify-content: flex-end;
 }
 
+/* Em telas menores, reorganiza cabeçalho e cartões sem esconder conteúdo. */
 @media (max-width: 820px) {
     .page {
         padding-top: 18px;
@@ -852,6 +854,7 @@ button:focus-visible,
     }
 }
 
+/* Ajustes para leitura e interação em celulares estreitos. */
 @media (max-width: 560px) {
     .page {
         padding: 14px 14px 28px;
