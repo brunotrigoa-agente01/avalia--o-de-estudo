@@ -1,0 +1,217 @@
+{
+  "titulo": "Prática de código — Jogo e Calculadora",
+  "versao": 1,
+  "observacao": "Tente completar ou corrigir cada trecho antes de abrir a solução. Os trechos são exercícios didáticos inspirados nos conceitos dos projetos; não são executados pelo navegador.",
+  "exercicios": [
+    {
+      "id": "P001",
+      "area": "fundamentos",
+      "tipo": "corrigir",
+      "habilidade": "Diferenciar let e const",
+      "enunciado": "O contador precisa mudar quando o jogador faz pontos. Corrija a declaração sem alterar a segunda linha.",
+      "codigo": "const recorde = 0;\nrecorde = 10;",
+      "solucao": "let recorde = 0;\nrecorde = 10;",
+      "explicacao": "Use let quando a variável receberá outra atribuição. const serviria se a referência não fosse reatribuída."
+    },
+    {
+      "id": "P002",
+      "area": "fundamentos",
+      "tipo": "corrigir",
+      "habilidade": "Validar números finitos",
+      "enunciado": "A validação abaixo não rejeita NaN corretamente. Troque a condição por uma verificação confiável.",
+      "codigo": "function resultadoValido(valor) {\n  return valor !== NaN && valor !== Infinity;\n}",
+      "solucao": "function resultadoValido(valor) {\n  return Number.isFinite(valor);\n}",
+      "explicacao": "NaN não é igual nem diferente de si mesmo como uma comparação comum sugere. Number.isFinite aceita apenas números finitos."
+    },
+    {
+      "id": "P003",
+      "area": "logica",
+      "tipo": "completar",
+      "habilidade": "Implementar uma operação",
+      "enunciado": "Complete a expressão para que a operação somar devolva a soma de a e b.",
+      "codigo": "function calcular(a, b, operacao) {\n  if (operacao === \"somar\") return a __ b;\n}",
+      "solucao": "function calcular(a, b, operacao) {\n  if (operacao === \"somar\") return a + b;\n}",
+      "explicacao": "O operador + soma números. A condição seleciona esse caminho quando operacao é \"somar\"."
+    },
+    {
+      "id": "P004",
+      "area": "logica",
+      "tipo": "corrigir",
+      "habilidade": "Controlar o estado do jogo",
+      "enunciado": "Impeça o pulo fora da partida. Use estadoAtual e estadoDaTela.jogando para sair da função quando o jogo não estiver rodando.",
+      "codigo": "function pular() {\n  aplicarImpulso();\n}",
+      "solucao": "function pular() {\n  if (estadoAtual !== estadoDaTela.jogando) return;\n  aplicarImpulso();\n}",
+      "explicacao": "A condição de guarda encerra a função nos estados em que pular não deve ter efeito."
+    },
+    {
+      "id": "P005",
+      "area": "logica",
+      "tipo": "completar",
+      "habilidade": "Verificar colisão retangular",
+      "enunciado": "Complete os operadores para que a função retorne true somente quando os retângulos se sobrepõem nos dois eixos.",
+      "codigo": "function colidiu(a, b) {\n  return a.left < b.right __ a.right > b.left __\n    a.top < b.bottom __ a.bottom > b.top;\n}",
+      "solucao": "function colidiu(a, b) {\n  return a.left < b.right && a.right > b.left &&\n    a.top < b.bottom && a.bottom > b.top;\n}",
+      "explicacao": "Todas as comparações precisam ser verdadeiras; por isso, elas são combinadas com &&."
+    },
+    {
+      "id": "P006",
+      "area": "logica",
+      "tipo": "completar",
+      "habilidade": "Limitar atualizações do loop",
+      "enunciado": "O loop de simulação deve processar no máximo cinco passos atrasados por quadro. Complete o limite.",
+      "codigo": "while (acumulado >= passo && atualizacoes < __) {\n  atualiza();\n  acumulado -= passo;\n  atualizacoes++;\n}",
+      "solucao": "while (acumulado >= passo && atualizacoes < 5) {\n  atualiza();\n  acumulado -= passo;\n  atualizacoes++;\n}",
+      "explicacao": "Limitar os passos evita que uma pausa longa faça o jogo tentar recuperar um número excessivo de atualizações."
+    },
+    {
+      "id": "P007",
+      "area": "javascript_navegador",
+      "tipo": "completar",
+      "habilidade": "Selecionar elemento do DOM",
+      "enunciado": "Complete a chamada para selecionar o elemento HTML cujo id é display.",
+      "codigo": "const display = document.________(\"display\");",
+      "solucao": "const display = document.getElementById(\"display\");",
+      "explicacao": "getElementById localiza um elemento pelo atributo id."
+    },
+    {
+      "id": "P008",
+      "area": "javascript_navegador",
+      "tipo": "corrigir",
+      "habilidade": "Registrar callback de evento",
+      "enunciado": "O callback está sendo chamado durante o registro do evento. Corrija para executar a ação somente quando houver clique.",
+      "codigo": "botao.addEventListener(\"click\", executar());",
+      "solucao": "botao.addEventListener(\"click\", executar);",
+      "explicacao": "Passe a referência da função, sem parênteses, para que o navegador a chame quando o clique acontecer."
+    },
+    {
+      "id": "P009",
+      "area": "javascript_navegador",
+      "tipo": "completar",
+      "habilidade": "Persistir recorde no navegador",
+      "enunciado": "Complete as duas linhas para salvar o recorde no armazenamento local e carregá-lo como número na próxima visita.",
+      "codigo": "localStorage.________(\"recorde\", String(recorde));\nconst recordeSalvo = Number(localStorage.________(\"recorde\") || \"0\");",
+      "solucao": "localStorage.setItem(\"recorde\", String(recorde));\nconst recordeSalvo = Number(localStorage.getItem(\"recorde\") || \"0\");",
+      "explicacao": "setItem grava uma chave e getItem recupera seu valor. localStorage guarda texto, então o valor recuperado é convertido para número."
+    },
+    {
+      "id": "P010",
+      "area": "javascript_modulos",
+      "tipo": "completar",
+      "habilidade": "Adicionar elemento a um array",
+      "enunciado": "Complete o método para incluir o novo coletável no array de itens.",
+      "codigo": "coletaveis.________(novoColetavel);",
+      "solucao": "coletaveis.push(novoColetavel);",
+      "explicacao": "push adiciona um elemento ao final do array."
+    },
+    {
+      "id": "P011",
+      "area": "javascript_modulos",
+      "tipo": "completar",
+      "habilidade": "Filtrar valores de um array",
+      "enunciado": "Crie uma nova lista sem a velocidade que já está ativa.",
+      "codigo": "const disponiveis = velocidades.________(\n  velocidade => velocidade !== velocidadeAtual\n);",
+      "solucao": "const disponiveis = velocidades.filter(\n  velocidade => velocidade !== velocidadeAtual\n);",
+      "explicacao": "filter devolve um novo array somente com os itens que satisfazem a condição."
+    },
+    {
+      "id": "P012",
+      "area": "javascript_modulos",
+      "tipo": "corrigir",
+      "habilidade": "Reconhecer módulos CommonJS",
+      "enunciado": "Este arquivo usa CommonJS. Corrija a linha de importação para obter a função calcular exportada por ./calcular.js.",
+      "codigo": "import { calcular } from \"./calcular.js\";\nconsole.log(calcular(2, 3, \"somar\"));",
+      "solucao": "const { calcular } = require(\"./calcular.js\");\nconsole.log(calcular(2, 3, \"somar\"));",
+      "explicacao": "No padrão CommonJS, require carrega o módulo. O projeto também tem arquivos ES Modules, que usam import/export."
+    },
+    {
+      "id": "P013",
+      "area": "backend",
+      "tipo": "completar",
+      "habilidade": "Enviar resposta HTTP",
+      "enunciado": "Complete a resposta para enviar status 200 e um objeto JSON com a propriedade ok igual a true.",
+      "codigo": "res.writeHead(__, { \"Content-Type\": \"application/json\" });\nres.end(JSON.stringify({ ok: true }));",
+      "solucao": "res.writeHead(200, { \"Content-Type\": \"application/json\" });\nres.end(JSON.stringify({ ok: true }));",
+      "explicacao": "writeHead define o status e os cabeçalhos; end envia o corpo da resposta."
+    },
+    {
+      "id": "P014",
+      "area": "backend",
+      "tipo": "corrigir",
+      "habilidade": "Tratar JSON malformado",
+      "enunciado": "A requisição pode conter JSON inválido. Trate o erro e retorne status 400 em vez de deixar a falha escapar.",
+      "codigo": "const dados = JSON.parse(corpo);\nprocessar(dados);",
+      "solucao": "let dados;\ntry {\n  dados = JSON.parse(corpo);\n} catch {\n  res.writeHead(400, { \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify({ erro: \"JSON malformado\" }));\n  return;\n}\nprocessar(dados);",
+      "explicacao": "JSON.parse lança uma exceção para texto inválido. O catch converte essa falha em uma resposta HTTP explícita."
+    },
+    {
+      "id": "P015",
+      "area": "backend",
+      "tipo": "completar",
+      "habilidade": "Limitar tamanho de requisição",
+      "enunciado": "Complete o status HTTP usado quando o corpo excede o limite definido pelo servidor.",
+      "codigo": "if (tamanhoCorpo > limiteBytes) {\n  res.writeHead(__);\n  res.end(\"Corpo muito grande\");\n}",
+      "solucao": "if (tamanhoCorpo > limiteBytes) {\n  res.writeHead(413);\n  res.end(\"Corpo muito grande\");\n}",
+      "explicacao": "O status 413 indica que o conteúdo enviado excede o limite que o servidor aceita."
+    },
+    {
+      "id": "P016",
+      "area": "banco_de_dados",
+      "tipo": "completar",
+      "habilidade": "Definir chave primária",
+      "enunciado": "Complete a definição SQL para que id identifique exclusivamente cada usuário.",
+      "codigo": "CREATE TABLE usuarios (\n  id INT NOT NULL AUTO_INCREMENT,\n  nome VARCHAR(100) NOT NULL,\n  __\n);",
+      "solucao": "CREATE TABLE usuarios (\n  id INT NOT NULL AUTO_INCREMENT,\n  nome VARCHAR(100) NOT NULL,\n  PRIMARY KEY (id)\n);",
+      "explicacao": "PRIMARY KEY define a coluna que identifica exclusivamente cada registro da tabela."
+    },
+    {
+      "id": "P017",
+      "area": "banco_de_dados",
+      "tipo": "completar",
+      "habilidade": "Relacionar tabelas com chave estrangeira",
+      "enunciado": "Complete a restrição para relacionar cada cálculo ao id de um usuário existente.",
+      "codigo": "CREATE TABLE calculos (\n  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n  usuario_id INT NOT NULL,\n  __\n);",
+      "solucao": "CREATE TABLE calculos (\n  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n  usuario_id INT NOT NULL,\n  FOREIGN KEY (usuario_id) REFERENCES usuarios(id)\n);",
+      "explicacao": "A chave estrangeira liga calculos.usuario_id à chave primária usuarios.id."
+    },
+    {
+      "id": "P018",
+      "area": "banco_de_dados",
+      "tipo": "corrigir",
+      "habilidade": "Usar consulta parametrizada",
+      "enunciado": "Substitua a montagem da consulta por uma chamada parametrizada, mantendo o filtro pelo usuário.",
+      "codigo": "const sql = \"SELECT * FROM calculos WHERE usuario_id = \" + usuarioId;\nconst [linhas] = await banco.execute(sql);",
+      "solucao": "const sql = \"SELECT * FROM calculos WHERE usuario_id = ?\";\nconst [linhas] = await banco.execute(sql, [usuarioId]);",
+      "explicacao": "O marcador ? mantém o valor separado do texto SQL, seguindo o padrão de consultas parametrizadas usado no projeto."
+    },
+    {
+      "id": "P019",
+      "area": "testes",
+      "tipo": "completar",
+      "habilidade": "Escrever teste automatizado",
+      "enunciado": "Complete a expectativa para verificar que somar 2 e 3 retorna 5.",
+      "codigo": "const { test } = require(\"node:test\");\nconst assert = require(\"node:assert/strict\");\n\ntest(\"soma dois valores\", () => {\n  assert.equal(calcular(2, 3, \"somar\"), __);\n});",
+      "solucao": "const { test } = require(\"node:test\");\nconst assert = require(\"node:assert/strict\");\n\ntest(\"soma dois valores\", () => {\n  assert.equal(calcular(2, 3, \"somar\"), 5);\n});",
+      "explicacao": "node:test registra o caso e assert.equal compara o resultado real com o esperado."
+    },
+    {
+      "id": "P020",
+      "area": "testes",
+      "tipo": "completar",
+      "habilidade": "Restaurar dependências simuladas",
+      "enunciado": "O teste substitui banco.execute. Complete o finally para que a função original seja restaurada mesmo se a verificação falhar.",
+      "codigo": "async function executarTeste() {\n  const original = banco.execute;\n  banco.execute = async () => [{ insertId: 7 }];\n  try {\n    await salvarCalculo(dados);\n  } finally {\n    banco.execute = __;\n  }\n}",
+      "solucao": "async function executarTeste() {\n  const original = banco.execute;\n  banco.execute = async () => [{ insertId: 7 }];\n  try {\n    await salvarCalculo(dados);\n  } finally {\n    banco.execute = original;\n  }\n}",
+      "explicacao": "finally sempre executa ao sair do try, permitindo limpar o mock e evitar interferência nos outros testes."
+    },
+    {
+      "id": "P021",
+      "area": "testes",
+      "tipo": "completar",
+      "habilidade": "Serializar gravações assíncronas",
+      "enunciado": "Encadeie cada gravação à Promise anterior para que duas atualizações do histórico não aconteçam ao mesmo tempo.",
+      "codigo": "let fila = Promise.resolve();\nfunction salvar(dados) {\n  fila = __;\n  return fila;\n}",
+      "solucao": "let fila = Promise.resolve();\nfunction salvar(dados) {\n  fila = fila.then(() => gravar(dados));\n  return fila;\n}",
+      "explicacao": "A próxima gravação começa quando a Promise anterior da fila terminar, evitando atualizações concorrentes do mesmo arquivo."
+    }
+  ]
+}

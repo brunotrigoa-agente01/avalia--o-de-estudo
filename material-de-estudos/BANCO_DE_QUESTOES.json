@@ -1,0 +1,621 @@
+{
+  "titulo": "Banco inicial de questões — Jogo e Calculadora",
+  "versao": 1,
+  "observacao": "Questões baseadas nos arquivos consultados dos dois repositórios. Não são prova de autoria nem domínio; o resultado deve ser interpretado como desempenho atual.",
+  "escala_dificuldade": [
+    "basico",
+    "intermediario",
+    "avancado"
+  ],
+  "questoes": [
+    {
+      "id": "Q001",
+      "area": "fundamentos",
+      "dificuldade": "basico",
+      "tipo": "multipla_escolha",
+      "enunciado": "Na calculadora, qual é a diferença entre `let valorAtual = '0'` e `const operador = {...}`?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "As duas variáveis não podem mudar depois da criação."
+        },
+        {
+          "id": "B",
+          "texto": "`valorAtual` pode receber outro valor; `operador` não pode ser reatribuído."
+        },
+        {
+          "id": "C",
+          "texto": "`let` só guarda números e `const` só guarda textos."
+        },
+        {
+          "id": "D",
+          "texto": "`const` transforma o objeto em imutável."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "`let` permite reatribuir a variável. `const` impede reatribuir a referência, mas não torna automaticamente imutáveis as propriedades do objeto.",
+      "habilidade_avaliada": "Diferenciar let e const"
+    },
+    {
+      "id": "Q002",
+      "area": "fundamentos",
+      "dificuldade": "intermediario",
+      "tipo": "multipla_escolha",
+      "enunciado": "Considere `const itens = []; itens.push('moeda');`. O que acontece?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "O código sempre gera erro porque `itens` é const."
+        },
+        {
+          "id": "B",
+          "texto": "O array passa a conter 'moeda'; a referência da variável não foi reatribuída."
+        },
+        {
+          "id": "C",
+          "texto": "A variável `itens` passa a ser uma string."
+        },
+        {
+          "id": "D",
+          "texto": "O método push cria outro array e descarta o original."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "`const` impede uma nova atribuição a `itens`, mas permite alterar o conteúdo do array.",
+      "habilidade_avaliada": "Compreender const com arrays"
+    },
+    {
+      "id": "Q003",
+      "area": "fundamentos",
+      "dificuldade": "avancado",
+      "tipo": "multipla_escolha",
+      "enunciado": "Qual condição garante que o valor calculado não seja Infinity ou NaN?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "`resultado !== 0`"
+        },
+        {
+          "id": "B",
+          "texto": "`typeof resultado === 'number'`"
+        },
+        {
+          "id": "C",
+          "texto": "`Number.isFinite(resultado)`"
+        },
+        {
+          "id": "D",
+          "texto": "`resultado != null`"
+        }
+      ],
+      "resposta_correta": "C",
+      "explicacao": "`Number.isFinite` retorna true apenas para números finitos, rejeitando Infinity, -Infinity e NaN.",
+      "habilidade_avaliada": "Selecionar validação numérica adequada"
+    },
+    {
+      "id": "Q004",
+      "area": "logica",
+      "dificuldade": "basico",
+      "tipo": "multipla_escolha",
+      "enunciado": "No jogo, por que a função de pulo verifica `estadoAtual == estadoDaTela.jogando`?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Para permitir pulo somente durante a partida."
+        },
+        {
+          "id": "B",
+          "texto": "Para iniciar o servidor HTTP."
+        },
+        {
+          "id": "C",
+          "texto": "Para carregar imagens do personagem."
+        },
+        {
+          "id": "D",
+          "texto": "Para gravar o recorde no banco."
+        }
+      ],
+      "resposta_correta": "A",
+      "explicacao": "A condição restringe o comportamento ao estado de jogo em andamento.",
+      "habilidade_avaliada": "Entender controle de estado"
+    },
+    {
+      "id": "Q005",
+      "area": "logica",
+      "dificuldade": "intermediario",
+      "tipo": "multipla_escolha",
+      "enunciado": "Na verificação de colisão, várias condições são ligadas por `&&`. O que isso significa?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Basta uma condição ser verdadeira."
+        },
+        {
+          "id": "B",
+          "texto": "Todas as condições precisam ser verdadeiras."
+        },
+        {
+          "id": "C",
+          "texto": "A primeira condição sempre é ignorada."
+        },
+        {
+          "id": "D",
+          "texto": "O operador converte os valores em texto."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "O operador lógico AND exige que todas as expressões sejam verdadeiras para o resultado ser true.",
+      "habilidade_avaliada": "Interpretar condições compostas"
+    },
+    {
+      "id": "Q006",
+      "area": "logica",
+      "dificuldade": "avancado",
+      "tipo": "multipla_escolha",
+      "enunciado": "O histórico usa uma fila de Promises para serializar gravações. Qual problema essa estratégia procura evitar?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Que a página carregue CSS antes do HTML."
+        },
+        {
+          "id": "B",
+          "texto": "Que gravações simultâneas leiam o mesmo estado e uma sobrescreva a outra."
+        },
+        {
+          "id": "C",
+          "texto": "Que o banco use chave estrangeira."
+        },
+        {
+          "id": "D",
+          "texto": "Que a calculadora aceite números decimais."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "A fila organiza as gravações em sequência, reduzindo risco de perda de atualizações concorrentes.",
+      "habilidade_avaliada": "Raciocinar sobre concorrência"
+    },
+    {
+      "id": "Q007",
+      "area": "javascript_navegador",
+      "dificuldade": "basico",
+      "tipo": "multipla_escolha",
+      "enunciado": "Qual é a finalidade de `document.getElementById('display')`?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Criar uma tabela no MySQL."
+        },
+        {
+          "id": "B",
+          "texto": "Localizar no DOM o elemento que possui esse id."
+        },
+        {
+          "id": "C",
+          "texto": "Enviar uma requisição HTTP."
+        },
+        {
+          "id": "D",
+          "texto": "Criar uma nova função."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "O método busca um elemento HTML pelo atributo id.",
+      "habilidade_avaliada": "Reconhecer seleção DOM"
+    },
+    {
+      "id": "Q008",
+      "area": "javascript_navegador",
+      "dificuldade": "intermediario",
+      "tipo": "multipla_escolha",
+      "enunciado": "O que acontece quando `botao.addEventListener('click', callback)` é executado?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "O callback é executado imediatamente, sempre."
+        },
+        {
+          "id": "B",
+          "texto": "O callback fica associado ao evento de clique e será chamado quando ele ocorrer."
+        },
+        {
+          "id": "C",
+          "texto": "O botão é removido do DOM."
+        },
+        {
+          "id": "D",
+          "texto": "O navegador salva o botão no localStorage."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "O listener registra uma função para responder ao evento indicado.",
+      "habilidade_avaliada": "Compreender eventos"
+    },
+    {
+      "id": "Q009",
+      "area": "javascript_navegador",
+      "dificuldade": "avancado",
+      "tipo": "multipla_escolha",
+      "enunciado": "Qual é a diferença entre o recorde salvo em `localStorage` e os cálculos salvos no MySQL?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Não existe diferença; ambos são sempre armazenados no servidor."
+        },
+        {
+          "id": "B",
+          "texto": "localStorage guarda dados no navegador; MySQL persiste dados no banco acessado pelo servidor."
+        },
+        {
+          "id": "C",
+          "texto": "MySQL só funciona no navegador."
+        },
+        {
+          "id": "D",
+          "texto": "localStorage cria tabelas relacionais."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "São mecanismos e locais de persistência diferentes.",
+      "habilidade_avaliada": "Distinguir armazenamento local e persistência no servidor"
+    },
+    {
+      "id": "Q010",
+      "area": "javascript_modulos",
+      "dificuldade": "basico",
+      "tipo": "multipla_escolha",
+      "enunciado": "No jogo, qual é a finalidade de `array.push(item)`?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Remover o último item."
+        },
+        {
+          "id": "B",
+          "texto": "Adicionar um elemento ao final do array."
+        },
+        {
+          "id": "C",
+          "texto": "Ordenar o array automaticamente."
+        },
+        {
+          "id": "D",
+          "texto": "Transformar o array em objeto."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "`push` adiciona um ou mais elementos ao final do array.",
+      "habilidade_avaliada": "Reconhecer métodos de array"
+    },
+    {
+      "id": "Q011",
+      "area": "javascript_modulos",
+      "dificuldade": "intermediario",
+      "tipo": "multipla_escolha",
+      "enunciado": "O código `velocidades.filter(valor => valor !== 12)` produz o quê?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Um array com todos os elementos exceto os iguais a 12."
+        },
+        {
+          "id": "B",
+          "texto": "Um número igual a 12."
+        },
+        {
+          "id": "C",
+          "texto": "O array original sempre fica vazio."
+        },
+        {
+          "id": "D",
+          "texto": "Uma função que não retorna valor."
+        }
+      ],
+      "resposta_correta": "A",
+      "explicacao": "`filter` cria um novo array apenas com os elementos que passam no teste.",
+      "habilidade_avaliada": "Interpretar filter e arrow function"
+    },
+    {
+      "id": "Q012",
+      "area": "javascript_modulos",
+      "dificuldade": "avancado",
+      "tipo": "multipla_escolha",
+      "enunciado": "A calculadora usa `require/module.exports` em alguns arquivos e `import/export` em outro. O que isso indica?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Dois sistemas de módulos JavaScript aparecem no projeto."
+        },
+        {
+          "id": "B",
+          "texto": "O projeto usa duas linguagens diferentes."
+        },
+        {
+          "id": "C",
+          "texto": "O servidor é escrito em Python."
+        },
+        {
+          "id": "D",
+          "texto": "Os arquivos não podem se comunicar."
+        }
+      ],
+      "resposta_correta": "A",
+      "explicacao": "CommonJS e ES Modules são sistemas de módulos distintos, ambos presentes nos arquivos consultados.",
+      "habilidade_avaliada": "Distinguir sistemas de módulos"
+    },
+    {
+      "id": "Q013",
+      "area": "backend",
+      "dificuldade": "basico",
+      "tipo": "multipla_escolha",
+      "enunciado": "Qual é a responsabilidade do `server.js` na calculadora?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Desenhar os sprites do jogo."
+        },
+        {
+          "id": "B",
+          "texto": "Criar o servidor HTTP e tratar requisições e respostas."
+        },
+        {
+          "id": "C",
+          "texto": "Criar os estilos CSS."
+        },
+        {
+          "id": "D",
+          "texto": "Armazenar o recorde do jogo."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "O arquivo cria o servidor com `node:http` e encaminha o tratamento conforme rota e método.",
+      "habilidade_avaliada": "Reconhecer papel do servidor"
+    },
+    {
+      "id": "Q014",
+      "area": "backend",
+      "dificuldade": "intermediario",
+      "tipo": "multipla_escolha",
+      "enunciado": "Uma requisição `POST /calcular` envia JSON. Qual é uma das primeiras etapas do servidor?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Executar diretamente o SQL sem validar os dados."
+        },
+        {
+          "id": "B",
+          "texto": "Ler o corpo e interpretar o JSON para validar os campos."
+        },
+        {
+          "id": "C",
+          "texto": "Desenhar o resultado no Canvas."
+        },
+        {
+          "id": "D",
+          "texto": "Atualizar o localStorage do jogo."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "O servidor lê o corpo, faz JSON.parse e valida estrutura, números e operação.",
+      "habilidade_avaliada": "Entender fluxo de requisição"
+    },
+    {
+      "id": "Q015",
+      "area": "backend",
+      "dificuldade": "avancado",
+      "tipo": "multipla_escolha",
+      "enunciado": "O endpoint retorna status 413 quando o corpo excede o limite. O que esse status representa no contexto do projeto?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Usuário não encontrado."
+        },
+        {
+          "id": "B",
+          "texto": "Método não permitido."
+        },
+        {
+          "id": "C",
+          "texto": "Conteúdo da requisição grande demais para o limite definido."
+        },
+        {
+          "id": "D",
+          "texto": "Erro interno do servidor."
+        }
+      ],
+      "resposta_correta": "C",
+      "explicacao": "O código limita o corpo da requisição a 10 KB e responde 413 se excedido.",
+      "habilidade_avaliada": "Interpretar status HTTP"
+    },
+    {
+      "id": "Q016",
+      "area": "banco_de_dados",
+      "dificuldade": "basico",
+      "tipo": "multipla_escolha",
+      "enunciado": "No esquema SQL, o que `PRIMARY KEY` representa?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Uma coluna usada apenas para guardar textos longos."
+        },
+        {
+          "id": "B",
+          "texto": "Uma chave que identifica unicamente cada registro da tabela."
+        },
+        {
+          "id": "C",
+          "texto": "Uma consulta que lista cinco linhas."
+        },
+        {
+          "id": "D",
+          "texto": "Uma senha de conexão."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "A chave primária identifica unicamente cada linha da tabela.",
+      "habilidade_avaliada": "Compreender chave primária"
+    },
+    {
+      "id": "Q017",
+      "area": "banco_de_dados",
+      "dificuldade": "intermediario",
+      "tipo": "multipla_escolha",
+      "enunciado": "Na tabela `calculos`, `usuario_id` referencia `usuarios.id`. Qual é a função dessa relação?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Impedir qualquer inserção na tabela calculos."
+        },
+        {
+          "id": "B",
+          "texto": "Relacionar cada cálculo a um usuário existente, por meio de chave estrangeira."
+        },
+        {
+          "id": "C",
+          "texto": "Transformar o usuário em uma operação matemática."
+        },
+        {
+          "id": "D",
+          "texto": "Ordenar os cálculos por data."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "A foreign key estabelece integridade referencial entre as tabelas.",
+      "habilidade_avaliada": "Entender chave estrangeira"
+    },
+    {
+      "id": "Q018",
+      "area": "banco_de_dados",
+      "dificuldade": "avancado",
+      "tipo": "multipla_escolha",
+      "enunciado": "Por que `banco.execute('... WHERE usuario_id = ?', [usuarioId])` é preferível a concatenar o valor diretamente na SQL?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Porque o `?` transforma a consulta em HTML."
+        },
+        {
+          "id": "B",
+          "texto": "Porque separa os parâmetros dos comandos SQL e ajuda a evitar injeção SQL."
+        },
+        {
+          "id": "C",
+          "texto": "Porque impede a consulta de retornar linhas."
+        },
+        {
+          "id": "D",
+          "texto": "Porque converte todo valor para DECIMAL."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "Consultas parametrizadas evitam inserir diretamente a entrada do usuário na estrutura SQL.",
+      "habilidade_avaliada": "Compreender consultas parametrizadas"
+    },
+    {
+      "id": "Q019",
+      "area": "testes",
+      "dificuldade": "basico",
+      "tipo": "multipla_escolha",
+      "enunciado": "Qual módulo nativo é usado nos testes automatizados da calculadora?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "node:test"
+        },
+        {
+          "id": "B",
+          "texto": "node:canvas"
+        },
+        {
+          "id": "C",
+          "texto": "node:sql"
+        },
+        {
+          "id": "D",
+          "texto": "node:browser"
+        }
+      ],
+      "resposta_correta": "A",
+      "explicacao": "Os testes importam `test` de `node:test` e asserções de `node:assert/strict`.",
+      "habilidade_avaliada": "Reconhecer ferramenta de teste"
+    },
+    {
+      "id": "Q020",
+      "area": "testes",
+      "dificuldade": "intermediario",
+      "tipo": "multipla_escolha",
+      "enunciado": "Por que alguns testes substituem `banco.execute` por uma função simulada?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Para apagar as tabelas do banco."
+        },
+        {
+          "id": "B",
+          "texto": "Para testar a lógica sem depender de uma conexão real com o MySQL."
+        },
+        {
+          "id": "C",
+          "texto": "Para acelerar a interface gráfica."
+        },
+        {
+          "id": "D",
+          "texto": "Para trocar JavaScript por SQL."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "O mock controla a resposta do banco e permite verificar chamadas e comportamentos sem acesso real ao banco.",
+      "habilidade_avaliada": "Entender mocks"
+    },
+    {
+      "id": "Q021",
+      "area": "testes",
+      "dificuldade": "avancado",
+      "tipo": "multipla_escolha",
+      "enunciado": "Um teste verifica que, após uma primeira falha simulada de conexão, uma chamada seguinte consegue salvar. O que está sendo avaliado?",
+      "alternativas": [
+        {
+          "id": "A",
+          "texto": "Somente o estilo da página."
+        },
+        {
+          "id": "B",
+          "texto": "A capacidade de recuperação do fluxo após uma falha temporária."
+        },
+        {
+          "id": "C",
+          "texto": "A velocidade de animação do personagem."
+        },
+        {
+          "id": "D",
+          "texto": "A criação de uma chave estrangeira."
+        }
+      ],
+      "resposta_correta": "B",
+      "explicacao": "O teste verifica propagação do erro e possibilidade de uma execução posterior funcionar.",
+      "habilidade_avaliada": "Interpretar teste de recuperação"
+    },
+    {
+      "id": "Q022",
+      "area": "leitura_de_codigo",
+      "dificuldade": "intermediario",
+      "tipo": "leitura_codigo",
+      "enunciado": "Leia o código e informe o valor retornado por `resultado`.",
+      "codigo": "function calcular(a, b, operacao) {\\n  if (operacao === 'somar') return a + b;\\n  if (operacao === 'multiplicar') return a * b;\\n}\\nconst resultado = calcular(4, 3, 'multiplicar');",
+      "resposta_correta": "12",
+      "explicacao": "A operação recebida é 'multiplicar', então a função retorna 4 * 3.",
+      "habilidade_avaliada": "Ler execução de função e acompanhar fluxo"
+    },
+    {
+      "id": "Q023",
+      "area": "leitura_de_codigo",
+      "dificuldade": "avancado",
+      "tipo": "identificar_erro",
+      "enunciado": "O servidor recebe `usuario_id` pela URL. Explique o risco de montar a consulta SQL concatenando diretamente esse valor e indique a abordagem usada no projeto.",
+      "resposta_esperada": "A concatenação pode permitir injeção SQL. O projeto usa consulta parametrizada com `?` e envia o valor em um array separado.",
+      "explicacao": "A resposta deve identificar o risco e a parametrização como mitigação observada.",
+      "habilidade_avaliada": "Analisar segurança de consulta SQL"
+    }
+  ]
+}

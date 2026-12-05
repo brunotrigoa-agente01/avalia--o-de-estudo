@@ -1,11 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071222">
+    <meta name="description" content="Quiz de conhecimentos em programação baseado nos projetos de estudo.">
+    <title>Quiz de Conhecimentos | Project Wheat</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <div class="page">
+        <header class="topbar">
+            <div class="brand" aria-label="Project Wheat — Quiz de Conhecimentos">
+                <svg class="brand-mark" viewBox="0 0 48 52" role="img" aria-label="Espiga de trigo">
+                    <path d="M12 45C24 34 29 20 31 5M18 37l-8-4m12-2-8-6m12-1-8-6m11 1 7-7m-12 1-3-8m9 2 7-4m-18 25-7 1m16-13 8-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+                    <path d="M9 33c-1-5 1-8 6-9 1 5-1 8-6 9Zm5-8c-1-5 1-8 6-9 1 5-1 8-6 9Zm6-8c0-5 3-8 8-8 0 5-3 8-8 8Zm6 5c1-5 4-7 9-6-1 5-4 7-9 6Zm-9 20c-4-1-6-4-5-9 5 1 7 4 5 9Z" fill="currentColor" opacity=".9"/>
+                </svg>
+                <p class="brand-name">Project <span>Wheat</span></p>
+                <span class="brand-divider" aria-hidden="true"></span>
+                <span class="brand-subtitle">Quiz de Conhecimentos</span>
+            </div>
+
+            <div class="progress-wrap" aria-label="Progresso da avaliação">
+                <div
+                    class="progress-track"
+                    id="progress-track"
+                    role="progressbar"
+                    aria-label="Progresso das questões"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                >
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="progress-count" id="progress-count" aria-live="polite">— / —</div>
+        </header>
+
+        <main class="quiz-layout">
+            <section class="quiz-card" id="quiz-card" aria-labelledby="question-title">
+                <div class="card-topline">
+                    <div class="badges">
+                        <span class="category-badge">
+                            <span class="category-icon" aria-hidden="true">&lt;/&gt;</span>
+                            <span id="category-label">Carregando</span>
+                        </span>
+                        <span class="difficulty-badge">
+                            <span class="difficulty-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <span id="difficulty-label">—</span>
+                        </span>
+                    </div>
+                    <label class="mode-control" for="quiz-mode">
+                        <span>Modo</span>
+                        <select id="quiz-mode">
+                            <option value="study">Estudo</option>
+                            <option value="assessment">Avaliação</option>
+                        </select>
+                    </label>
+                </div>
+
+                <h1 class="question-title" id="question-title" tabindex="-1">Carregando perguntas…</h1>
+                <fieldset class="answers" id="answer-list" aria-labelledby="question-title"></fieldset>
+
+                <p class="hint-panel" id="hint-panel" hidden></p>
+                <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+
+                <div class="card-actions">
+                    <button class="button button-hint" id="hint-button" type="button">
+                        <span class="button-icon" aria-hidden="true">?</span>
+                        Ver dica
+                    </button>
+                    <button class="button button-browse" id="browse-questions-button" type="button">
+                        Ver todas as perguntas
+                    </button>
+                    <button class="button button-practice" id="practice-questions-button" type="button">
+                        Prática de código
+                    </button>
+                    <button class="button button-confirm" id="confirm-button" type="button" disabled>
+                        <span class="button-icon" aria-hidden="true">✓</span>
+                        Confirmar resposta
+                    </button>
+                </div>
+            </section>
+
+            <section class="results-card" id="results-card" aria-labelledby="results-title" hidden>
+                <h1 id="results-title">Avaliação concluída</h1>
+                <p class="results-intro" id="results-intro"></p>
+                <div class="score-line">
+                    <span class="score-value" id="score-value">0%</span>
+                    <span id="score-detail"></span>
+                </div>
+                <div class="category-results" id="category-results" aria-label="Resultado por assunto"></div>
+                <div class="answer-review" id="answer-review"></div>
+                <div class="restart-row">
+                    <button class="button button-browse" id="browse-results-button" type="button">
+                        Ver todas as perguntas
+                    </button>
+                    <button class="button button-practice" id="practice-results-button" type="button">
+                        Prática de código
+                    </button>
+                    <button class="button button-confirm" id="restart-button" type="button">Refazer quiz</button>
+                </div>
+            </section>
+
+            <section class="question-browser" id="question-browser" aria-labelledby="question-browser-title" hidden>
+                <div class="browser-heading">
+                    <div>
+                        <h1 id="question-browser-title" tabindex="-1">Todas as perguntas</h1>
+                        <p id="question-browser-count"></p>
+                    </div>
+                    <div class="browser-actions">
+                        <button class="button button-browse" id="toggle-browser-answers-button" type="button">
+                            Ocultar respostas
+                        </button>
+                        <button class="button button-hint" id="back-to-quiz-button" type="button">Voltar</button>
+                    </div>
+                </div>
+                <p class="browser-instructions">
+                    Para revisar como em cartões, oculte as respostas e tente lembrar antes de revelá-las. Você também pode praticar código.
+                </p>
+                <div class="question-list" id="question-list"></div>
+            </section>
+
+            <section class="practice-card" id="practice-card" aria-labelledby="practice-title" hidden>
+                <div class="practice-heading">
+                    <div>
+                        <p class="practice-eyebrow">Prática de código</p>
+                        <h1 id="practice-title" tabindex="-1">Complete ou corrija o código</h1>
+                    </div>
+                    <span class="practice-count" id="practice-count"></span>
+                </div>
+                <div class="practice-meta">
+                    <span class="category-badge" id="practice-area"></span>
+                    <span class="difficulty-badge" id="practice-kind"></span>
+                </div>
+                <p class="practice-prompt" id="practice-prompt"></p>
+                <pre class="question-entry-code" id="practice-code"></pre>
+                <label class="practice-answer-label" for="practice-answer">Sua tentativa (opcional)</label>
+                <textarea id="practice-answer" rows="6" spellcheck="false" placeholder="Escreva ou corrija o código aqui."></textarea>
+                <p class="practice-note">O código não é executado. Compare sua tentativa com uma solução possível quando estiver pronto.</p>
+                <div class="practice-solution" id="practice-solution" hidden>
+                    <h2>Solução possível</h2>
+                    <pre class="question-entry-code" id="practice-solution-code"></pre>
+                    <p id="practice-explanation"></p>
+                </div>
+                <div class="practice-actions">
+                    <button class="button button-hint" id="back-from-practice-button" type="button">Voltar</button>
+                    <div class="practice-navigation">
+                        <button class="button button-browse" id="previous-practice-button" type="button">Anterior</button>
+                        <button class="button button-browse" id="show-practice-solution-button" type="button">Ver solução</button>
+                        <button class="button button-confirm" id="next-practice-button" type="button">Próximo exercício</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <p class="notice" id="data-notice" role="status" hidden></p>
+    </div>
+
+    <script src="javaScript/javascript.js" defer></script>
+
 </body>
 </html>
