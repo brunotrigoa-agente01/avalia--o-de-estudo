@@ -23,6 +23,7 @@
     const painelDica = document.getElementById("hint-panel");
     const feedback = document.getElementById("feedback");
     const seletorModo = document.getElementById("quiz-mode");
+    const seletorDificuldade = document.getElementById("quiz-difficulty");
     const avisoDados = document.getElementById("data-notice");
     const cartaoQuiz = document.getElementById("quiz-card");
     const cartaoResultados = document.getElementById("results-card");
@@ -42,6 +43,7 @@
     let telaAnterior = "quiz";
     let respostasConsultaVisiveis = true;
     const rascunhosPratica = new Map();
+    let questoesObjetivas = [];
 
     // Separa trechos entre crases e os cria como texto, sem interpretar o conteúdo como HTML.
     function adicionarCodigoEmLinha(element, text) {
@@ -363,6 +365,21 @@
     function exibirResultados() {
         cartaoQuiz.hidden = true;
         cartaoResultados.hidden = false;
+        const botaoAvancarNivel = document.getElementById("next-level-button");
+        const nivelAtual = seletorDificuldade.value;
+        const proximosNiveis = {
+            basico: "intermediario",
+            intermediario: "avancado"
+        };
+        if (proximosNiveis[nivelAtual]) {
+            botaoAvancarNivel.hidden = false;
+            botaoAvancarNivel.textContent =
+                nivelAtual === "basico"
+                    ? "Avançar para Intermediário"
+                    : "Avançar para Avançado";
+        } else {
+            botaoAvancarNivel.hidden = true;
+        }
         document.getElementById("progress-count").textContent = `${questoes.length} / ${questoes.length}`;
         document.getElementById("progress-fill").style.width = "100%";
         document.getElementById("progress-track").setAttribute("aria-valuenow", "100");
@@ -477,7 +494,7 @@
         avisoDados.hidden = true;
         cartaoQuiz.hidden = false;
         cartaoResultados.hidden = true;
-        exibirQuestao();
+        atualizarQuestoesPorDificuldade();
     }
 
     function interpretarQuestoesComplementares(markdown) {
@@ -544,6 +561,26 @@
     }
 
     // Reúne os materiais locais e seleciona questões objetivas com quatro alternativas para o quiz.
+    function atualizarQuestoesPorDificuldade() {
+        const nivel = seletorDificuldade.value;
+        questoes = nivel === "todas"
+            ? [...questoesObjetivas]
+            : questoesObjetivas.filter((question) => question.dificuldade === nivel);
+        indiceQuestao = 0;
+        respostaSelecionada = null;
+        answers = [];
+        if (questoes.length === 0) {
+            tituloQuestao.textContent = "Não há perguntas neste nível.";
+            listaAlternativas.replaceChildren();
+            botaoConfirmar.disabled = true;
+            botaoDica.hidden = true;
+            document.getElementById("progress-count").textContent = "0 / 0";
+            document.getElementById("progress-fill").style.width = "0";
+            return;
+        }
+        exibirQuestao();
+    }
+
     async function carregarQuestoes() {
         try {
             const [bankResponse, complementaryResponse, guideResponse, practiceResponse] = await Promise.all([
@@ -568,14 +605,15 @@
             }
             exerciciosPraticos = practiceBank.exercicios;
             todasQuestoes = [...bank.questoes, ...complementaryQuestions, ...reviewQuestions];
-            questoes = bank.questoes.filter((question) =>
+            questoesObjetivas = bank.questoes.filter((question) =>
                 question.tipo === "multipla_escolha" &&
                 Array.isArray(question.alternativas) &&
                 question.alternativas.length === 4
             );
-            if (questoes.length === 0) {
+            if (questoesObjetivas.length === 0) {
                 throw new Error("O banco não contém questões de múltipla escolha compatíveis.");
             }
+            atualizarQuestoesPorDificuldade();
             avisoDados.hidden = true;
         } catch (error) {
             console.error("Não foi possível carregar o banco de questões:", error);
@@ -589,19 +627,18 @@
             return;
         }
 
-        exibirQuestao();
     }
 
     botaoConfirmar.addEventListener("click", enviarResposta);
     botaoDica.addEventListener("click", exibirDica);
-    document.getElementById("browse-questoes-button").addEventListener("click", abrirConsultaQuestoes);
+    document.getElementById("browse-questions-button").addEventListener("click", abrirConsultaQuestoes);
     document.getElementById("browse-results-button").addEventListener("click", abrirConsultaQuestoes);
     document.getElementById("back-to-quiz-button").addEventListener("click", fecharConsultaQuestoes);
     document.getElementById("toggle-browser-answers-button").addEventListener("click", () => {
         respostasConsultaVisiveis = !respostasConsultaVisiveis;
         atualizarVisibilidadeRespostas();
     });
-    document.getElementById("practice-questoes-button").addEventListener("click", abrirPratica);
+    document.getElementById("practice-questions-button").addEventListener("click", abrirPratica);
     document.getElementById("practice-results-button").addEventListener("click", abrirPratica);
     document.getElementById("back-from-practice-button").addEventListener("click", fecharPratica);
     document.getElementById("previous-practice-button").addEventListener("click", () => {
@@ -634,7 +671,23 @@
         answers = [];
         exibirQuestao();
     });
+    seletorDificuldade.addEventListener("change", atualizarQuestoesPorDificuldade);
     document.getElementById("restart-button").addEventListener("click", reiniciarQuiz);
+    document.getElementById("next-level-button").addEventListener("click", () => {
+        const proximosNiveis = {
+            basico: "intermediario",
+            intermediario: "avancado"
+        };
+        const nivelSeguinte = proximosNiveis[seletorDificuldade.value];
+        if (!nivelSeguinte) {
+            return;
+        }
+        seletorDificuldade.value = nivelSeguinte;
+        cartaoResultados.hidden = true;
+        cartaoQuiz.hidden = false;
+        atualizarQuestoesPorDificuldade();
+        tituloQuestao.focus();
+    });
 
     carregarQuestoes();
 

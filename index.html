@@ -52,13 +52,24 @@
                             <span id="difficulty-label">—</span>
                         </span>
                     </div>
-                    <label class="mode-control" for="quiz-mode">
-                        <span>Modo</span>
-                        <select id="quiz-mode">
-                            <option value="study">Estudo</option>
-                            <option value="assessment">Avaliação</option>
-                        </select>
-                    </label>
+                    <div class="quiz-controls">
+                        <label class="mode-control" for="quiz-mode">
+                            <span>Modo</span>
+                            <select id="quiz-mode">
+                                <option value="study">Estudo</option>
+                                <option value="assessment">Avaliação</option>
+                            </select>
+                        </label>
+                        <label class="mode-control" for="quiz-difficulty">
+                            <span>Dificuldade</span>
+                            <select id="quiz-difficulty">
+                                <option value="basico">Básico</option>
+                                <option value="intermediario">Intermediário</option>
+                                <option value="avancado">Avançado</option>
+                                <option value="todas">Todas</option>
+                            </select>
+                        </label>
+                    </div>
                 </div>
 
                 <h1 class="question-title" id="question-title" tabindex="-1">Carregando perguntas…</h1>
@@ -101,6 +112,9 @@
                     </button>
                     <button class="button button-practice" id="practice-results-button" type="button">
                         Prática de código
+                    </button>
+                    <button class="button button-browse" id="next-level-button" type="button" hidden>
+                        Avançar nível
                     </button>
                     <button class="button button-confirm" id="restart-button" type="button">Refazer quiz</button>
                 </div>
